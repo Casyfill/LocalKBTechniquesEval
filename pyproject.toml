@@ -5,6 +5,7 @@ description = "Reproducible evaluation of retrieval setups (files, CLI, OKF, MCP
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "networkx>=3.6.1",
     "pyrage>=1.4.0",  # age encryption, pure Python wheels: no age binary needed
     "pyyaml>=6.0",
 ]

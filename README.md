@@ -36,11 +36,12 @@ The full plan, predictions and open decisions live in the plan doc (private). De
 ├── pyproject.toml, uv.lock Python project, managed with uv
 ├── vault.example.yaml      template for private/vault.yaml
 ├── .age-recipients         age public key(s); safe to commit
-├── src/kbeval/             harness: CLI, sealing, snapshot + scrub, (planned) build, run, score
+├── src/kbeval/             harness: CLI, sealing, snapshot + scrub, profile + report, (planned) build, run, score
 ├── scripts/                one-off helpers (e.g. import questions from the plan doc)
 ├── arms/<arm>/arm.yaml     (planned) variant, allowed tools, MCP config, skills
 ├── docs/
 │   ├── metrics.md          metrics, severity levels, decision rule
+│   ├── roadmap.md          optional future work (language detectors, Bases-aware orphans)
 │   └── adr/                architecture decision records
 ├── sealed/                 age-encrypted copies of private/ + manifest.json (hashes)
 ├── results/                (planned) published aggregates and the vault profile card
@@ -86,14 +87,17 @@ uv run kbeval unseal
 #    secrets redacted; fails if any high-confidence hit is left
 uv run kbeval snapshot
 uv run kbeval scan ~/path/to/folder   # same secret patterns on any folder; details go to private/
-#    Profile and variants                                           (planned)
-uv run kbeval profile     # numbers-only vault profile card -> results/
+uv run kbeval profile           # numbers-only vault statistics -> results/vault_profile.json
+uv run kbeval questions         # question-set statistics -> results/question_stats.json
+uv run kbeval report vault      # -> results/vault_profile.html
+uv run kbeval report questions  # -> results/question_stats.html
+#    Variants                                                       (planned)
 uv run kbeval build       # A0, C, D index from the snapshot
 
 # 5. Run and score                                                 (planned)
 uv run kbeval run --arms A1,B,C,D --runs 3
 uv run kbeval score
-uv run kbeval report      # aggregates -> results/
+uv run kbeval report eval   # (planned) one page: vault, questions and run results
 
 # 6. Seal everything private before committing
 uv run kbeval seal

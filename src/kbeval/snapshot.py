@@ -14,9 +14,9 @@ import fnmatch
 import hashlib
 import io
 import json
+import re
 import shutil
 import subprocess
-import re
 import tarfile
 import urllib.parse
 from collections import Counter

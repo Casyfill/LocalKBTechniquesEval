@@ -1,0 +1,152 @@
+{
+  "card": "question set",
+  "questions": 162,
+  "sha256_plaintext": "6e9dadc2f20d33fc9c6beee43575457f35dd0c60d605948f04e8242d6c27c717",
+  "locked": true,
+  "by_type": {
+    "cross-language": 22,
+    "exact key": 17,
+    "multi-hop": 19,
+    "negative": 26,
+    "paraphrase": 36,
+    "structured": 25,
+    "temporal": 17
+  },
+  "by_domain": {
+    "career": 15,
+    "concepts_resources": 14,
+    "goals_stories": 16,
+    "journal": 9,
+    "life_records": 23,
+    "negative": 21,
+    "personal_projects": 17,
+    "project_future": 15,
+    "russian_mixed": 13,
+    "work": 19
+  },
+  "by_question_language": {
+    "en": 144,
+    "mixed": 7,
+    "ru": 11
+  },
+  "by_language_cell": {
+    "None": 149,
+    "RU → EN": 3,
+    "RU → RU": 8,
+    "mixed": 2
+  },
+  "flags": {
+    "partly_answerable": 3,
+    "ambiguous": 1,
+    "attachment": 3,
+    "non_markdown": 2
+  },
+  "answerable": {
+    "False": 24,
+    "True": 135,
+    "partly": 3
+  },
+  "gold_paths_per_question": {
+    "median": 1.0,
+    "max": 11
+  },
+  "type_by_domain": {
+    "career": {
+      "structured": 2,
+      "temporal": 3,
+      "paraphrase": 6,
+      "exact key": 2,
+      "negative": 1,
+      "cross-language": 1
+    },
+    "concepts_resources": {
+      "paraphrase": 7,
+      "multi-hop": 1,
+      "negative": 1,
+      "exact key": 1,
+      "structured": 2,
+      "cross-language": 2
+    },
+    "goals_stories": {
+      "structured": 13,
+      "multi-hop": 2,
+      "temporal": 1
+    },
+    "journal": {
+      "temporal": 4,
+      "negative": 2,
+      "cross-language": 1,
+      "multi-hop": 2
+    },
+    "life_records": {
+      "temporal": 6,
+      "multi-hop": 5,
+      "exact key": 7,
+      "cross-language": 1,
+      "paraphrase": 2,
+      "negative": 1,
+      "structured": 1
+    },
+    "negative": {
+      "negative": 21
+    },
+    "personal_projects": {
+      "temporal": 1,
+      "structured": 4,
+      "paraphrase": 6,
+      "exact key": 3,
+      "multi-hop": 2,
+      "cross-language": 1
+    },
+    "project_future": {
+      "cross-language": 13,
+      "temporal": 1,
+      "multi-hop": 1
+    },
+    "russian_mixed": {
+      "paraphrase": 9,
+      "cross-language": 3,
+      "multi-hop": 1
+    },
+    "work": {
+      "exact key": 4,
+      "paraphrase": 6,
+      "multi-hop": 5,
+      "temporal": 1,
+      "structured": 3
+    }
+  },
+  "gold_vs_vault": {
+    "gold_notes": 112,
+    "words_median": {
+      "vault": 95.0,
+      "gold": 279.5
+    },
+    "in_degree_median": {
+      "vault": 1.0,
+      "gold": 1.0
+    },
+    "orphan_share": {
+      "vault": 0.286,
+      "gold": 0.259
+    },
+    "description_share": {
+      "vault": 0.024,
+      "gold": 0.054
+    },
+    "language_share": {
+      "vault": {
+        "en": 0.784,
+        "mixed": 0.054,
+        "ru": 0.055,
+        "unknown": 0.106
+      },
+      "gold": {
+        "en": 0.866,
+        "mixed": 0.071,
+        "ru": 0.045,
+        "unknown": 0.018
+      }
+    }
+  }
+}

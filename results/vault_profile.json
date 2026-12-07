@@ -1,0 +1,166 @@
+{
+  "card": "vault profile",
+  "version": 1,
+  "freeze_tag": "eval-v1-freeze",
+  "privacy": "counts, rates and percentiles only; counts >= 10 rounded to 2 significant figures",
+  "size": {
+    "notes": 4700,
+    "words_total": 1800000,
+    "tokens_est": 2900000,
+    "words_per_note": {
+      "p10": 10,
+      "p50": 95,
+      "p90": 820
+    },
+    "stub_share": 0.049,
+    "words_hist": [
+      {
+        "from": 0,
+        "to": 10,
+        "count": 450
+      },
+      {
+        "from": 10,
+        "to": 30,
+        "count": 500
+      },
+      {
+        "from": 30,
+        "to": 100,
+        "count": 1500
+      },
+      {
+        "from": 100,
+        "to": 300,
+        "count": 1100
+      },
+      {
+        "from": 300,
+        "to": 1000,
+        "count": 740
+      },
+      {
+        "from": 1000,
+        "to": 3000,
+        "count": 290
+      },
+      {
+        "from": 3000,
+        "to": 10000,
+        "count": 74
+      },
+      {
+        "from": 10000,
+        "to": null,
+        "count": 15
+      }
+    ]
+  },
+  "language": {
+    "share": {
+      "en": 0.784,
+      "mixed": 0.054,
+      "ru": 0.055,
+      "unknown": 0.106
+    }
+  },
+  "structure": {
+    "top_level_folders": 6,
+    "folder_depth": {
+      "median": 4.0,
+      "max": 6
+    },
+    "index_note_share": 0.042
+  },
+  "metadata": {
+    "frontmatter_share": 0.959,
+    "properties_per_note": 9.2,
+    "description_share": 0.024,
+    "tags_per_note": 1.4
+  },
+  "links": {
+    "note_links_total": 17000,
+    "links_per_note": {
+      "p50": 1,
+      "p90": 4
+    },
+    "orphan_share": 0.286,
+    "broken_link_share": 0.459,
+    "in_degree_gini": 0.746,
+    "in_degree_hist": [
+      {
+        "from": 0,
+        "to": 1,
+        "count": 2300
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "count": 810
+      },
+      {
+        "from": 2,
+        "to": 5,
+        "count": 1200
+      },
+      {
+        "from": 5,
+        "to": 10,
+        "count": 270
+      },
+      {
+        "from": 10,
+        "to": 20,
+        "count": 60
+      },
+      {
+        "from": 20,
+        "to": 50,
+        "count": 21
+      },
+      {
+        "from": 50,
+        "to": 100,
+        "count": 6
+      },
+      {
+        "from": 100,
+        "to": null,
+        "count": 3
+      }
+    ],
+    "largest_component_share": 0.685,
+    "components": 1400,
+    "clustering_coefficient": 0.163
+  },
+  "clusters": {
+    "link_communities": 24,
+    "link_community_modularity": 0.749,
+    "template_homogeneity": 0.054,
+    "near_duplicate_pair_share": 2e-05,
+    "embedding_clusters": null
+  },
+  "content": {
+    "share_with_tables": 0.096,
+    "share_with_code": 0.204,
+    "share_with_tasks": 0.091,
+    "share_with_images": 0.031,
+    "image_embeds_per_note": 0.06,
+    "other_files": 340,
+    "other_file_types": {
+      ".png": 220,
+      ".md": 33,
+      ".ipynb": 22,
+      ".jpg": 16,
+      ".jpeg": 14,
+      ".pdf": 8,
+      ".py": 8,
+      ".geojson": 8
+    }
+  },
+  "time": {
+    "dated_note_share": 0.436,
+    "years_spanned": 28,
+    "share_in_latest_year": 0.479
+  }
+}

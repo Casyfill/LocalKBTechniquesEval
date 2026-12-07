@@ -1,7 +1,7 @@
 """Command line entry point: `uv run kbeval <command>`.
 
-Implemented: keygen, seal, unseal, status, snapshot, scan.
-Planned (stubs): profile, build, run, score, report.
+Implemented: keygen, seal, unseal, status, snapshot, scan, profile, questions, report.
+Planned (stubs): build, run, score.
 """
 
 from __future__ import annotations
@@ -14,11 +14,9 @@ from pathlib import Path
 from kbeval import sealing
 
 PLANNED = {
-    "profile": "compute the numbers-only vault profile card",
     "build": "build variants (A0 stripped, C OKF-complete, D index) from the snapshot",
     "run": "run arms over the locked question set; transcripts go to private/runs/",
     "score": "judge answers, assign blocker / major / minor, bootstrap CIs",
-    "report": "write aggregate tables (small cells suppressed) to results/",
 }
 
 
@@ -48,6 +46,19 @@ def main() -> None:
     snap.add_argument("--config", default="private/vault.yaml")
     snap.add_argument("--accept-remaining", action="store_true",
                       help="after reviewing private/scrub_report.jsonl, allowlist the hits left")
+    pr = sub.add_parser("profile", help="numbers-only vault statistics -> results/vault_profile.json")
+    pr.add_argument("--config", default="private/vault.yaml")
+    pr.add_argument("--snapshot", help="snapshot folder (default cache/snapshot/<freeze_tag>)")
+    pr.add_argument("--out", default="results/vault_profile.json")
+    qs = sub.add_parser("questions", help="question-set statistics -> results/question_stats.json")
+    qs.add_argument("--questions", default="private/questions/questions.jsonl")
+    qs.add_argument("--features", default="cache/note_features.json")
+    qs.add_argument("--lock", default="results/questions.lock.json")
+    qs.add_argument("--out", default="results/question_stats.json")
+    rp = sub.add_parser("report", help="render a stats file as one self-contained HTML page")
+    rp.add_argument("which", choices=["vault", "questions"], help="eval report will join these later")
+    rp.add_argument("--src", help="input JSON (default results/vault_profile.json or results/question_stats.json)")
+    rp.add_argument("--out", help="output HTML (default next to the input)")
     sc = sub.add_parser("scan", help="scan a folder for secrets; counts to console, details to private/")
     sc.add_argument("path")
     sc.add_argument("--out", default="private/scan_report.jsonl")
@@ -67,6 +78,35 @@ def main() -> None:
         from kbeval import config, snapshot
 
         raise SystemExit(snapshot.build(config.load(Path(args.config)), args.accept_remaining))
+    elif args.cmd == "profile":
+        from kbeval import config, profile
+
+        cfg = config.load(Path(args.config))
+        snap = Path(args.snapshot) if args.snapshot else Path("cache/snapshot") / cfg.freeze_tag
+        if not snap.exists():
+            raise SystemExit(f"{snap} not found: run `uv run kbeval snapshot` first")
+        data, features = profile.build(snap, cfg)
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        feats = Path("cache/note_features.json")
+        feats.parent.mkdir(parents=True, exist_ok=True)
+        feats.write_text(json.dumps(features, ensure_ascii=False))
+        print(f"wrote {out}: {data['size']['notes']} notes (per-note features in {feats}, git-ignored)")
+    elif args.cmd == "questions":
+        from kbeval import questions
+
+        data = questions.build(Path(args.questions), Path(args.features), Path(args.lock))
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        print(f"wrote {out}: {data['questions']} questions")
+    elif args.cmd == "report":
+        from kbeval import report
+
+        default = {"vault": "results/vault_profile.json", "questions": "results/question_stats.json"}[args.which]
+        src = Path(args.src or default)
+        report.write(args.which, src, Path(args.out) if args.out else src.with_suffix(".html"))
     elif args.cmd == "scan":
         from collections import Counter
 
