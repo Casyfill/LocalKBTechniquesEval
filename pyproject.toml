@@ -1,0 +1,20 @@
+[project]
+name = "kbeval"
+version = "0.1.0"
+description = "Reproducible evaluation of retrieval setups (files, CLI, OKF, MCP, Project knowledge) over a local Obsidian vault"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyrage>=1.4.0",  # age encryption, pure Python wheels: no age binary needed
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+kbeval = "kbeval.cli:main"
+
+[dependency-groups]
+dev = ["ruff>=0.8", "pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"

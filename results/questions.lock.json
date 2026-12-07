@@ -1,0 +1,8 @@
+{
+  "file": "private/questions/questions.jsonl",
+  "sha256": "6e9dadc2f20d33fc9c6beee43575457f35dd0c60d605948f04e8242d6c27c717",
+  "questions": 162,
+  "freeze_tag": "eval-v1-freeze",
+  "locked_at": "2026-12-07",
+  "rule": "Locked before any OKF description or index exists. Wrong gold answers go to private/questions/errata.jsonl; this file does not change."
+}

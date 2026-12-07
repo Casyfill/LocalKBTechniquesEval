@@ -1,0 +1,46 @@
+{
+  "name": "question-set card",
+  "version": "v1 (locked)",
+  "questions": 162,
+  "sha256_plaintext": "6e9dadc2f20d33fc9c6beee43575457f35dd0c60d605948f04e8242d6c27c717",
+  "by_domain": {
+    "career": 15,
+    "concepts_resources": 14,
+    "goals_stories": 16,
+    "journal": 9,
+    "life_records": 23,
+    "negative": 21,
+    "personal_projects": 17,
+    "project_future": 15,
+    "russian_mixed": 13,
+    "work": 19
+  },
+  "by_type": {
+    "cross-language": 22,
+    "exact key": 17,
+    "multi-hop": 19,
+    "negative": 26,
+    "paraphrase": 36,
+    "structured": 25,
+    "temporal": 17
+  },
+  "by_question_language": {
+    "en": 144,
+    "mixed": 7,
+    "ru": 11
+  },
+  "gold_paths_unresolved_rows": 0,
+  "note": "Counts only. Types with fewer than 5 questions are shown because they hold no text; per-cell results will be suppressed below 5.",
+  "freeze_tag": "eval-v1-freeze",
+  "vault_notes_at_tag": 4670,
+  "gold_paths_total": 201,
+  "flags": {
+    "partly_answerable": 3,
+    "ambiguous": 1,
+    "attachment": 3,
+    "non_markdown": 2
+  },
+  "drafts_pending_review": 0,
+  "near_miss_paths_total": 18,
+  "locked_at": "2026-12-07"
+}

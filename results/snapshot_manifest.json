@@ -1,0 +1,25 @@
+{
+  "freeze_tag": "eval-v1-freeze",
+  "commit": "93fb5fd51b62ff28a86e0e9b705cb1b26de5d103",
+  "snapshot_sha256": "f5942b95d231532c33b2a741c51d17b5e95c4a8c0256a98f6327f055ead9e979",
+  "notes": 4670,
+  "other_files": 335,
+  "stubs_below_bytes": {
+    "200": 228
+  },
+  "excluded_files": 527,
+  "attachments": {
+    "unreferenced": 48,
+    "only_from_excluded_topics": 11,
+    "kept": 286
+  },
+  "redactions": 91,
+  "files_redacted": 47,
+  "unresolved_scan_hits": 0,
+  "report_only_hits": {
+    "labelled_number": 493,
+    "high_entropy": 362,
+    "hex": 31,
+    "security_q_heading": 1
+  }
+}
