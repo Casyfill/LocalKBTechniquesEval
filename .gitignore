@@ -1,0 +1,15 @@
+# Plaintext vault-derived data. Never commit. Seal with `uv run kbeval seal`.
+private/
+cache/
+*.key
+identity.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+
+.DS_Store

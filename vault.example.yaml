@@ -1,0 +1,42 @@
+# Copy to private/vault.yaml (git-ignored, sealed) and fill in.
+# Patterns use fnmatch rules: "*" also matches "/", so "notes/*" covers
+# every file below notes/, and "*.mdenc" matches at any depth.
+
+vault_path: ~/path/to/your/vault   # an Obsidian vault that is a git repo
+freeze_tag: eval-v1-freeze         # every variant is built from this tag's tree (never history)
+
+corpus:
+  # What the agent under test can see. Copied from the tag into cache/snapshot/<tag>/.
+  include:
+    - "notes/*"
+    - "attachments/*"              # embedded images/PDFs, so ![[...]] embeds resolve
+  exclude:
+    - "_private/*"                 # gitignored secrets store; also refused if ever tracked
+    - "*/_private/*"
+    - "*.encrypted"                # encrypted-note plugins: dropped, no questions on them
+    - "*.mdenc"
+  # Attachments under `dir` are filtered after include/exclude:
+  attachments:
+    dir: attachments/
+    only_referenced: true          # drop files no corpus note embeds or links
+    drop_if_only_referenced_from:  # drop files used only by notes in these folders
+      - "notes/2_areas/health/*"   # (folders you keep out of the question set)
+      - "notes/2_areas/family/*"
+    deny: []                       # explicit paths or patterns, e.g. "attachments/files/*Lease*"
+    # The scrubber can't read images or PDFs: review the kept attachments before
+    # the first run and deny anything you won't send to the model provider.
+  # Files the search index (arm D) and the profile card treat as notes.
+  # Everything else in the snapshot is copied but not indexed.
+  note_globs: ["notes/*.md"]
+  # Notes below this size stay in the corpus (agents meet them) but are never gold.
+  stub_max_bytes: 200
+
+scrub:
+  # Redacted in the snapshot as [scrubbed:<kind>]. Kinds are defined in kbeval/scrub.py.
+  redact: [password, labelled_secret, codeword, openai_anthropic, github, dockerhub,
+           databricks, aws_key_id, aws_secret_arn, slack, google, pem, wireguard,
+           url_creds, card, iban, ssn, crypto_addr]
+  # Reported for review, never redacted and never fail the build (too many false positives).
+  report_only: [labelled_number, high_entropy, hex, security_q_heading]
+  # sha256[:12] of accepted false positives, one per line. Kept private (sealed).
+  allowlist: private/scrub_allowlist.txt
